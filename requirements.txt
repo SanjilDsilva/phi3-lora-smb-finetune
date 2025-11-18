@@ -1,0 +1,11 @@
+transformers
+peft
+accelerate
+datasets
+sentence-transformers
+evaluate
+fastapi
+uvicorn
+bitsandbytes
+pydantic
+pyyaml

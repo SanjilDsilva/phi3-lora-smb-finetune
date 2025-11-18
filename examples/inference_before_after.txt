@@ -1,0 +1,2 @@
+Before: generic output
+After: highly personalized SMB outreach email example

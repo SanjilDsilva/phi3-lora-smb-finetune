@@ -1,0 +1,5 @@
+base_model_path: microsoft/phi-3-mini-4k-instruct
+dataset_path: data/validation_data.jsonl
+embedding_model: all-MiniLM-L6-v2
+bertscore_model: roberta-large
+save_path: experiments/run_01_qlora/metrics.json

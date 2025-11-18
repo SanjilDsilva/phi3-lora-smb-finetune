@@ -1,0 +1,6 @@
+{
+  "eval_loss": 1.67,
+  "bertscore_f1": 0.86,
+  "rougeL": 0.44,
+  "cosine_similarity": 0.74
+}

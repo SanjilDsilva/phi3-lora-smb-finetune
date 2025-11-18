@@ -1,0 +1,63 @@
+Phi-3 LoRA / QLoRA — Architecture & Dataflow
+============================================
+
+ASCII Overview
+
+    +--------------------------------------+
+    |          data/*.jsonl                |
+    |  - instruction                       |
+    |  - input (optional)                  |
+    |  - output                            |
+    +-------------------+------------------+
+                        |
+                        v
+    +--------------------------------------+
+    |    src/data_preprocess.py            |
+    | - cleaning                           |
+    | - normalization                       |
+    +-------------------+------------------+
+                        |
+                        v
+    +--------------------------------------+
+    | Base Model: microsoft/phi-3-mini     |
+    | - tokenizer                          |
+    | - 4k context                         |
+    +-------------------+------------------+
+                        |
+                attach LoRA / QLoRA
+                        |
+                        v
+    +--------------------------------------+
+    |        src/finetune.py               |
+    | - PEFT LoRA config                   |
+    | - QLoRA quantization (4-bit)         |
+    | - HuggingFace Trainer                |
+    +-------------------+------------------+
+                        |
+               save adapters to:
+                        |
+                        v
+    adapters/phi3-smb-qlora-v1/
+    +--------------------------------------+
+
+                        |
+                        v
+    +--------------------------------------+
+    | src/inference.py                     |
+    | - Load base model + adapter          |
+    | - Generate personalized SMB emails   |
+    +--------------------------------------+
+
+                        |
+                        v
+    +--------------------------------------+
+    | Evaluation: src/evaluate.py          |
+    | - BERTScore                          |
+    | - ROUGE-L                            |
+    | - Embedding similarity               |
+    +--------------------------------------+
+
+Notes:
+- LoRA enables efficient low-rank adaptation.
+- QLoRA compresses the base model into 4-bit to train on smaller GPUs.
+- Adapters are lightweight and can be merged or swapped easily.
